@@ -51,7 +51,8 @@ const {
           fetchDigitalAsset,
           fetchMetadataFromSeeds,
       }              = require("@metaplex-foundation/mpl-token-metadata");
-
+const {HttpsProxyAgent} = require("https-proxy-agent");
+const fetch            = require("node-fetch");
 const DEFAULT_COMMITMENT = "finalized";
 
 const TOKEN_PROGRAM_ID_MAPPING = {
@@ -64,7 +65,6 @@ const AUTHORITY_TYPE = {
     freeze: 1,
     update: 12,
 };
-
 class Connection {
 
     static endpoint(network) {
@@ -82,8 +82,19 @@ class Connection {
      * @returns {Connection}
      */
     static provider(network) {
-        let endpoint = this.endpoint(network);
-        return new SolConnection(endpoint);
+        const endpoint = this.endpoint(network);
+        const proxy = process.env.SOLANA_PROXY
+            || process.env.HTTPS_PROXY
+            || process.env.HTTP_PROXY;
+        const config = {commitment: "confirmed"};
+        if (proxy) {
+            const agent = new HttpsProxyAgent(proxy);
+            // Pass the agent to node-fetch: web3.js checks https.Agent identity,
+            // and Node's native fetch does not support the agent option.
+            config.httpAgent = false;
+            config.fetch = (url, options) => fetch(url, {...options, agent});
+        }
+        return new SolConnection(endpoint, config);
     }
 
     static umiProvider(network) {

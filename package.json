@@ -1,6 +1,6 @@
 {
   "name": "solana-cli",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Solana cli tools",
   "main": "index.js",
   "scripts": {
@@ -36,6 +36,9 @@
     "@solana/spl-token": "^0.4.8",
     "@solana/spl-token-metadata": "^0.1.4",
     "@solana/web3.js": "^1.95.0",
-    "commander": "^12.1.0"
+    "commander": "^12.1.0",
+    "https-proxy-agent": "^9.1.0",
+    "node-fetch": "^2.7.0",
+    "save": "^2.9.0"
   }
 }

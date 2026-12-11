@@ -40,7 +40,14 @@ export SOLANA_PRIVATE_KEY=${your_account_private_key}
 
 # set solana network: devnet|testnet|mainnet-beta
 export SOLANA_NETWORK=${network}
+
+# Optional HTTP/HTTPS proxy for web3.js RPC requests
+export SOLANA_PROXY=http://127.0.0.1:7890
 ```
+
+Proxy priority: `SOLANA_PROXY` > `HTTPS_PROXY` > `HTTP_PROXY`.
+This setting applies to web3.js HTTP RPC requests; Umi and WebSocket connections
+use separate transports.
 
 ## Commands
 ### Wallet
