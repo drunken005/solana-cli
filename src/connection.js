@@ -53,6 +53,7 @@ const {
       }              = require("@metaplex-foundation/mpl-token-metadata");
 const {HttpsProxyAgent} = require("https-proxy-agent");
 const fetch            = require("node-fetch");
+const HttpRpcConnection = require("./http_rpc_connection");
 const DEFAULT_COMMITMENT = "finalized";
 
 const TOKEN_PROGRAM_ID_MAPPING = {
@@ -93,12 +94,13 @@ class Connection {
             // and Node's native fetch does not support the agent option.
             config.httpAgent = false;
             config.fetch = (url, options) => fetch(url, {...options, agent});
+            return new HttpRpcConnection(endpoint, config);
         }
         return new SolConnection(endpoint, config);
     }
 
     static umiProvider(network) {
-        const umi = createUmi(network);
+        const umi = createUmi(this.provider(network));
         umi.use(mplTokenMetadata());
         umi.use(irysUploader());
         return umi;

@@ -46,8 +46,10 @@ export SOLANA_PROXY=http://127.0.0.1:7890
 ```
 
 Proxy priority: `SOLANA_PROXY` > `HTTPS_PROXY` > `HTTP_PROXY`.
-This setting applies to web3.js HTTP RPC requests; Umi and WebSocket connections
-use separate transports.
+This setting applies to web3.js and Umi HTTP RPC requests. In proxy mode,
+transactions using a recent blockhash are confirmed by HTTP polling instead of
+WebSocket subscriptions. Other WebSocket subscriptions and Irys uploads use
+separate transports.
 
 ## Commands
 ### Wallet
