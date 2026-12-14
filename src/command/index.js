@@ -3,13 +3,14 @@ const bs58        = require("bs58");
 const {Keypair}   = require("@solana/web3.js");
 const Connection  = require("../connection");
 const CommandUtil = require("../command_util");
+const {version}   = require("../../package.json");
 
 
 const program = new Command();
 
 program
     .description("CLI to solana wallet")
-    .version("2.0.4", "-v, --version", "output the current version")
+    .version(version, "-v, --version", "output the current version")
     .hook("preAction", CommandUtil.preAction);
 
 program.command("wallet")

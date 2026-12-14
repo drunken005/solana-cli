@@ -1,13 +1,14 @@
 const {Command}   = require("commander");
 const CommandUtil = require("../command_util");
 const Connection  = require("../connection");
+const {version}   = require("../../package.json");
 
 const program = new Command();
 
 program
     .name("token")
     .description("CLI to solana token tools, First you must set the private key to the environment variable SOLANA_PRIVATE=${Your private key}")
-    .version("1.0.2", "-v, --version", "output the current version")
+    .version(version, "-v, --version", "output the current version")
     .hook("preAction", CommandUtil.subPreAction);
 
 program.command("info")
